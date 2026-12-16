@@ -16,10 +16,15 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+    $password = env('ADMIN_PASSWORD');
 
-        User::firstOrCreate(
+    if (empty($password)) {
+        throw new \RuntimeException('ADMIN_PASSWORD wajib diisi, tidak ada nilai bawaan.');
+    }
+
+    User::firstOrCreate(
         ['email' => 'admin@example.com'],
-        ['name' => 'Admin', 'password' => Hash::make(env('ADMIN_PASSWORD', 'password'))]
+        ['name' => 'Admin', 'password' => Hash::make($password)]
     );
     }
 }
