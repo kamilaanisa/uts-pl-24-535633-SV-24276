@@ -129,7 +129,7 @@ Prasyarat: Docker Desktop (atau Docker Engine + Compose v2) dan Git.
    | Layanan | Alamat |
    |---|---|
    | Aplikasi web (Vue) | http://localhost:8080 |
-   | API (Laravel) | http://localhost:8000/api |
+   | API (lewat Nginx) | http://localhost:8080/api |
 
    Login dengan email `admin@example.com` dan password sesuai `ADMIN_PASSWORD` di `.env`.
 
