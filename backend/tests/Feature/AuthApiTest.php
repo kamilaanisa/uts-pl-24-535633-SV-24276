@@ -12,9 +12,9 @@ class AuthApiTest extends TestCase
 
     public function test_login_berhasil_mengembalikan_token(): void
     {
-        User::factory()->create(['email' => 'a@test.com', 'password' => bcrypt('rahasia123')]);
+        User::factory()->create(['email' => 'a@test.com', 'password' => bcrypt('password-khusus-test')]);
 
-        $this->postJson('/api/login', ['email' => 'a@test.com', 'password' => 'rahasia123'])
+        $this->postJson('/api/login', ['email' => 'a@test.com', 'password' => 'password-khusus-test'])
             ->assertOk()
             ->assertJsonStructure(['token']);
     }
@@ -29,8 +29,8 @@ class AuthApiTest extends TestCase
 
     public function test_logout_menghapus_token(): void
     {
-        User::factory()->create(['email' => 'a@test.com', 'password' => bcrypt('rahasia123')]);
-        $token = $this->postJson('/api/login', ['email' => 'a@test.com', 'password' => 'rahasia123'])
+        User::factory()->create(['email' => 'a@test.com', 'password' => bcrypt('password-khusus-test')]);
+        $token = $this->postJson('/api/login', ['email' => 'a@test.com', 'password' => 'password-khusus-test'])
             ->json('token');
 
         $this->withToken($token)->postJson('/api/logout')->assertOk();

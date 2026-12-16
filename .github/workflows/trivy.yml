@@ -1,0 +1,58 @@
+name: Trivy
+
+on:
+  push:
+    branches: [main, dev, 'feature/**']
+  pull_request:
+    branches: [main, dev]
+  schedule:
+    - cron: '0 2 * * 1'   # tiap Senin 02:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # Versi Trivy dikunci ke versi yang dinyatakan aman oleh advisori GHSA-69fq-xp46-6x23.
+  # Jangan pakai latest, dan jangan pakai 0.69.4, 0.69.5, atau 0.69.6.
+  TRIVY_IMAGE: aquasec/trivy:0.69.3
+
+jobs:
+  trivy-repo:
+    name: trivy-repo
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@<11d5960a326750d5838078e36cf38b85af677262> # v4.x.y
+
+      - name: Scan repository (rahasia, konfigurasi, dependency)
+        run: |
+          docker run --rm -v "$PWD:/work" ${TRIVY_IMAGE} fs \
+            --scanners vuln,secret,misconfig \
+            --severity CRITICAL,HIGH \
+            --ignore-unfixed \
+            --exit-code 1 \
+            /work
+
+  trivy-image:
+    name: trivy-image-${{ matrix.service }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        service: [backend, frontend]
+    steps:
+      - uses: actions/checkout@<11d5960a326750d5838078e36cf38b85af677262> # v4.x.y
+
+      - name: Build image
+        run: docker build -t uts-${{ matrix.service }}:scan ./${{ matrix.service }}
+
+      - name: Scan image
+        run: |
+          docker run --rm \
+            -v /var/run/docker.sock:/var/run/docker.sock \
+            ${TRIVY_IMAGE} image \
+            --scanners vuln \
+            --severity CRITICAL,HIGH \
+            --ignore-unfixed \
+            --exit-code 1 \
+            uts-${{ matrix.service }}:scan
