@@ -30,7 +30,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\"email\":\"admin@example.com\",\"password\":\"rahasia123\"}",
+          "raw": "{\"email\":\"admin@example.com\",\"password\":\"{{admin_password}}\"}",
           "options": {
             "raw": {
               "language": "json"
@@ -108,7 +108,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "{\"title\":\"Laskar Pelangi\",\"author\":\"Andrea Hirata\",\"year\":2005,\"stock\":3}",
+          "raw": "{\r\n  \"title\": \"Laskar Pelangi\",\r\n  \"author\": \"Andrea Hirata\",\r\n  \"year\": 2005,\r\n  \"stock\": 3\r\n}",
           "options": {
             "raw": {
               "language": "json"
@@ -210,10 +210,14 @@
   "variable": [
     {
       "key": "base_url",
-      "value": ""
+      "value": "http://localhost:8080/api"
     },
     {
       "key": "token",
+      "value": ""
+    },
+    {
+      "key": "admin_password",
       "value": ""
     }
   ]
