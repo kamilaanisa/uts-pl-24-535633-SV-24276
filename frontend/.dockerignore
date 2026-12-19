@@ -1,4 +1,14 @@
+.git
+.gitignore
 node_modules
 dist
-.git
+.env
 .env.local
+.env.*.local
+tests
+**/*.spec.js
+**/*.test.js
+coverage
+**/*.md
+.vscode
+.idea
